@@ -228,7 +228,7 @@ class DrowsinessDetector:
                             self.total_drowsy += 1
                             Thread(target=self.sound_alarm, daemon=True).start()
                         
-                        cv2.putText(frame, "TURU!", (10, 30),
+                        cv2.putText(frame, "TURU ALERT!", (10, 30),
                                   cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
                         
                         cv2.rectangle(frame, 

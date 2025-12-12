@@ -128,8 +128,6 @@ CAMERA YANG TERSEDIA:
 Pilih camera index [0, 2] (default: 0): 2
 ```
 
-> [!TIP]
-> **DroidCam Support**: Jika Anda menggunakan DroidCam atau virtual camera lainnya, camera tersebut akan otomatis terdeteksi dan muncul di list. Tinggal pilih index yang sesuai!
 
 ### Kontrol
 
@@ -140,7 +138,7 @@ Pilih camera index [0, 2] (default: 0): 2
 ### Indikator
 
 - **Kotak hijau** di wajah = Mata terbuka, tidak mengantuk ✅
-- **Kotak merah** + teks "DROWSINESS ALERT!" = Terdeteksi mengantuk 🚨
+- **Kotak merah** + teks "TURU ALERT!" = Terdeteksi mengantuk 🚨
 - **Audio beep** 3x saat alarm (1000 Hz, 0.3 detik per beep) 🔊
 - **EAR value** ditampilkan di pojok kanan atas
 - **Total Drowsy** menunjukkan total kejadian mengantuk
@@ -243,7 +241,7 @@ bunzip2 shape_predictor_68_face_landmarks.dat.bz2
 
 - ✅ Pastikan pencahayaan cukup
 - ✅ Posisikan wajah menghadap langsung ke kamera
-- ✅ Jangan terlalu dekat atau jauh (jarak ideal: 50cm-1m)
+- ✅ Jangan terlalu dekat atau jauh (jarak ideal: 50cm-1m) Tergantung focal length
 - ✅ Hindari backlight yang terlalu kuat
 
 ### Dependencies error saat install dlib
@@ -258,27 +256,6 @@ pip install dlib
 **Pada Windows:**
 Download pre-built wheel dari [GitHub releases](https://github.com/jloh02/dlib/releases)
 
-## 🎥 Menggunakan Virtual Camera (DroidCam)
-
-### Setup DroidCam
-
-1. **Install DroidCam di smartphone dan PC**
-   - Android: [Google Play Store](https://play.google.com/store/apps/details?id=com.dev47apps.droidcam)
-   - PC: [DroidCam Client](https://www.dev47apps.com/droidcam/linux/)
-
-2. **Connect smartphone ke PC**
-   - Via USB atau WiFi
-   - Jalankan DroidCam di kedua device
-
-3. **Jalankan program drowsiness detector**
-   ```bash
-   python drowsiness_detector.py
-   ```
-
-4. **Pilih DroidCam dari list**
-   - DroidCam biasanya muncul sebagai camera index 1 atau 2
-   - Pilih sesuai dengan yang muncul di list
-
 ## 📊 Technical Details
 
 ### Performance
@@ -286,14 +263,6 @@ Download pre-built wheel dari [GitHub releases](https://github.com/jloh02/dlib/r
 - **Frame rate**: ~30 FPS (tergantung hardware)
 - **Detection latency**: < 100ms
 - **Alarm trigger time**: ~0.67 detik (20 frames @ 30fps)
-
-### Camera Support
-
-- ✅ Built-in webcam
-- ✅ USB external camera
-- ✅ DroidCam (virtual camera)
-- ✅ OBS Virtual Camera
-- ✅ v4l2loopback (Linux)
 
 ## 📦 Requirements
 
@@ -306,13 +275,8 @@ Download pre-built wheel dari [GitHub releases](https://github.com/jloh02/dlib/r
 - pygame >= 2.5.0
 - Webcam atau virtual camera
 
-## 🔬 Algorithm Reference
 
-**Eye Aspect Ratio (EAR)**:
-- Paper: Soukupová and Čech (2016) - "Real-Time Eye Blink Detection using Facial Landmarks"
-- Facial landmarks: dlib's 68-point model
 
----
-
-**Selamat mencoba! Jangan mengantuk saat berkendara! 😴🚗**
+**Selamat mencoba! Jangan mengantuk saat berkendara!**
+**Terima kasih!**
 
